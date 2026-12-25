@@ -3,6 +3,24 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [11.0.0](https://github.com/christophehurpeau/object-properties/compare/v10.0.0...v11.0.0) (2026-12-25)
+
+### ⚠ BREAKING CHANGES
+
+* **deps:** update @pob/root to 30.0.0 ([#974](https://github.com/christophehurpeau/object-properties/issues/974))
+
+### Bug Fixes
+
+* **deps:** refresh minimatch ([#959](https://github.com/christophehurpeau/object-properties/issues/959))
+* **deps:** refresh parse5 ([#972](https://github.com/christophehurpeau/object-properties/issues/972))
+* **deps:** update brace-expansion to patched versions ([#934](https://github.com/christophehurpeau/object-properties/issues/934))
+* **deps:** update cross-spawn to 7.1.2 ([#956](https://github.com/christophehurpeau/object-properties/issues/956))
+* **deps:** update handlebars to 4.7.10 ([#935](https://github.com/christophehurpeau/object-properties/issues/935))
+
+### Miscellaneous Chores
+
+* **deps:** update @pob/root to 30.0.0 ([#974](https://github.com/christophehurpeau/object-properties/issues/974))
+
 ## [10.0.0](https://github.com/christophehurpeau/object-properties/compare/v9.0.1...v10.0.0) (2026-05-01)
 
 ### ⚠ BREAKING CHANGES
