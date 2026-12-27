@@ -3,6 +3,20 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [12.0.0](https://github.com/christophehurpeau/object-properties/compare/v11.0.0...v12.0.0) (2026-12-27)
+
+### ⚠ BREAKING CHANGES
+
+* every function except defineConstants returned any. The
+  result now has the type of the target with the properties defined, so code
+  that relied on any can stop compiling. The definePrototype functions type the
+  prototype. The last type parameter of defineSetter and definePrototypeSetter is
+  the type of the value set, no longer what the setter returns.
+
+### Bug Fixes
+
+* type the results of the functions ([#979](https://github.com/christophehurpeau/object-properties/issues/979))
+
 ## [11.0.0](https://github.com/christophehurpeau/object-properties/compare/v10.0.0...v11.0.0) (2026-12-25)
 
 ### ⚠ BREAKING CHANGES
