@@ -1,0 +1,1 @@
+"use strict";(self.rspackChunkobject_properties=self.rspackChunkobject_properties||[]).push([[0],{Gs:function(){}}]);

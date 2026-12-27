@@ -1,0 +1,10 @@
+# object-properties
+
+> Shortcuts to Object.defineProperty and Object.defineProperties
+
+## Others
+
+- [API reference](https://christophehurpeau.github.io/object-properties/api.md): Every export of object-properties, with its signature, defaults and an example.
+- [Choosing a function](https://christophehurpeau.github.io/object-properties/choosing.md): Which function to use for a property, a constant, an accessor or a prototype, and the default options.
+- [Lazy values](https://christophehurpeau.github.io/object-properties/lazy.md): Compute a value on first read and keep it, on an object or once per instance of a class.
+- [TypeScript](https://christophehurpeau.github.io/object-properties/typescript.md): How to type the properties you define, on objects and on classes.
