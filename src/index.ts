@@ -40,14 +40,14 @@ export function defineProperty<T, P extends string, V>(
   property: P,
   value: V,
   options?: DefinePropertyOptions,
-): any | (Record<P, V> & T) {
+): Record<P, V> & T {
   Object.defineProperty(target, property, {
     value,
     writable: options?.writable !== false,
     configurable: options?.configurable !== false,
     enumerable: options?.enumerable,
   });
-  return target;
+  return target as Record<P, V> & T;
 }
 
 /**
@@ -75,14 +75,14 @@ export function defineConstant<T, P extends string, V>(
   property: P,
   value: V,
   options?: EnumerableOptions,
-): any | (Readonly<Record<P, V>> & T) {
+): Readonly<Record<P, V>> & T {
   Object.defineProperty(target, property, {
     value,
     writable: false,
     configurable: false,
     enumerable: options?.enumerable,
   });
-  return target;
+  return target as Readonly<Record<P, V>> & T;
 }
 
 export type Getter<V> = () => V;
@@ -110,13 +110,13 @@ export function defineGetter<T, P extends string, V>(
   property: P,
   getter: Getter<V>,
   options?: ConfigurableEnumerableOptions,
-): any | (Readonly<Record<P, V>> & T) {
+): Readonly<Record<P, V>> & T {
   Object.defineProperty(target, property, {
     get: getter,
     configurable: options?.configurable !== false,
     enumerable: options?.enumerable,
   });
-  return target;
+  return target as Readonly<Record<P, V>> & T;
 }
 
 export type Setter<T, V> = (value: T) => V;
@@ -141,18 +141,18 @@ export type Setter<T, V> = (value: T) => V;
  * @param {boolean} [options.enumerable=false]
  * @return {Object} target
  */
-export function defineSetter<T, P extends string, V>(
+export function defineSetter<T, P extends string, V = any>(
   target: T,
   property: P,
-  setter: Setter<any, V>,
+  setter: Setter<V, unknown>,
   options?: ConfigurableEnumerableOptions,
-): any | (Partial<Record<P, V>> & T) {
+): Partial<Record<P, V>> & T {
   Object.defineProperty(target, property, {
     set: setter,
     configurable: options?.configurable !== false,
     enumerable: options?.enumerable,
   });
-  return target;
+  return target as Partial<Record<P, V>> & T;
 }
 
 export type LazyCallback<V> = () => V;
@@ -182,7 +182,7 @@ export function defineLazyProperty<T, P extends string, V>(
   property: P,
   callback: LazyCallback<V>,
   options?: DefinePropertyOptions,
-): any | (Record<P, V> & T) {
+): Record<P, V> & T {
   defineGetter(
     target,
     property,
@@ -193,7 +193,7 @@ export function defineLazyProperty<T, P extends string, V>(
     },
     { configurable: true, enumerable: options?.enumerable },
   );
-  return target;
+  return target as Record<P, V> & T;
 }
 
 /**
@@ -220,7 +220,7 @@ export function defineLazyConstant<T, P extends string, V>(
   property: P,
   callback: LazyCallback<V>,
   options?: EnumerableOptions,
-): any | (Readonly<Record<P, V>> & T) {
+): Readonly<Record<P, V>> & T {
   defineGetter(
     target,
     property,
@@ -231,7 +231,7 @@ export function defineLazyConstant<T, P extends string, V>(
     },
     { configurable: true, enumerable: options?.enumerable },
   );
-  return target;
+  return target as Readonly<Record<P, V>> & T;
 }
 
 /**
@@ -250,7 +250,7 @@ export function defineLazyConstant<T, P extends string, V>(
  * @param {boolean} [options.writable=true]
  * @param {boolean} [options.configurable=true]
  * @param {boolean} [options.enumerable=false]
- * @return {Object} target
+ * @return {Function} Class
  */
 export function definePrototypeProperty<
   T extends { prototype: unknown },
@@ -261,9 +261,9 @@ export function definePrototypeProperty<
   property: P,
   value: V,
   options?: DefinePropertyOptions,
-): any | (Record<P, V> & T) {
+): T & { prototype: Record<P, V> } {
   defineProperty(Class.prototype, property, value, options);
-  return Class;
+  return Class as T & { prototype: Record<P, V> };
 }
 
 /**
@@ -291,7 +291,7 @@ export function definePrototypeProperty<
  * @param {*} value value
  * @param {Object} [options]
  * @param {boolean} [options.enumerable=false]
- * @return {Object} target
+ * @return {Function} Class
  */
 export function definePrototypeConstant<
   T extends { prototype: unknown },
@@ -302,9 +302,9 @@ export function definePrototypeConstant<
   property: P,
   value: V,
   options?: EnumerableOptions,
-): any | (Readonly<Record<P, V>> & T) {
+): T & { prototype: Readonly<Record<P, V>> } {
   defineConstant(Class.prototype, property, value, options);
-  return Class;
+  return Class as T & { prototype: Readonly<Record<P, V>> };
 }
 
 /**
@@ -329,7 +329,7 @@ export function definePrototypeConstant<
  * @param {Object} [options]
  * @param {boolean} [options.configurable=true]
  * @param {boolean} [options.enumerable=false]
- * @return {Object} target
+ * @return {Function} Class
  */
 export function definePrototypeGetter<
   T extends { prototype: unknown },
@@ -340,9 +340,9 @@ export function definePrototypeGetter<
   property: P,
   getter: Getter<V>,
   options?: ConfigurableEnumerableOptions,
-): any | (Record<P, V> & T) {
+): T & { prototype: Readonly<Record<P, V>> } {
   defineGetter(Class.prototype, property, getter, options);
-  return Class;
+  return Class as T & { prototype: Readonly<Record<P, V>> };
 }
 
 /**
@@ -367,20 +367,20 @@ export function definePrototypeGetter<
  * @param {Object} [options]
  * @param {boolean} [options.configurable=true]
  * @param {boolean} [options.enumerable=false]
- * @return {Object} target
+ * @return {Function} Class
  */
 export function definePrototypeSetter<
   T extends { prototype: unknown },
   P extends string,
-  V,
+  V = any,
 >(
   Class: T,
   property: P,
-  setter: Setter<any, V>,
+  setter: Setter<V, unknown>,
   options?: ConfigurableEnumerableOptions,
-): any | (Partial<Record<P, V>> & T) {
+): T & { prototype: Partial<Record<P, V>> } {
   defineSetter(Class.prototype, property, setter, options);
-  return Class;
+  return Class as T & { prototype: Partial<Record<P, V>> };
 }
 
 /**
@@ -406,7 +406,7 @@ export function definePrototypeSetter<
  * @param {boolean} [options.writable=true]
  * @param {boolean} [options.configurable=true]
  * @param {boolean} [options.enumerable=false]
- * @return {Object} target
+ * @return {Function} Class
  */
 export function definePrototypeLazyProperty<
   T extends { prototype: unknown },
@@ -417,9 +417,9 @@ export function definePrototypeLazyProperty<
   property: P,
   callback: LazyCallback<V>,
   options?: DefinePropertyOptions,
-): any | (Record<P, V> & T) {
+): T & { prototype: Record<P, V> } {
   defineLazyProperty(Class.prototype, property, callback, options);
-  return Class;
+  return Class as T & { prototype: Record<P, V> };
 }
 
 /**
@@ -443,7 +443,7 @@ export function definePrototypeLazyProperty<
  * @param {Function} callback function called when the property is accessed the first time
  * @param {Object} [options]
  * @param {boolean} [options.enumerable=false]
- * @return {Object} target
+ * @return {Function} Class
  */
 export function definePrototypeLazyConstant<
   T extends { prototype: unknown },
@@ -454,9 +454,9 @@ export function definePrototypeLazyConstant<
   property: P,
   callback: LazyCallback<V>,
   options?: EnumerableOptions,
-): any | (Readonly<Record<P, V>> & T) {
+): T & { prototype: Readonly<Record<P, V>> } {
   defineLazyConstant(Class.prototype, property, callback, options);
-  return Class;
+  return Class as T & { prototype: Readonly<Record<P, V>> };
 }
 
 /**
@@ -486,13 +486,12 @@ export function definePrototypeLazyConstant<
  * @param {boolean} [options.enumerable=false]
  * @return {Object} target
  */
-export function defineProperties<T, P extends Record<string, any>>(
-  target: T,
-  properties?: P,
-  options?: DefinePropertyOptions,
-): T | any | (P & T) {
+export function defineProperties<
+  T,
+  P extends Record<string, any> = Record<never, never>,
+>(target: T, properties?: P, options?: DefinePropertyOptions): P & T {
   if (!properties) {
-    return target;
+    return target as P & T;
   }
 
   const optionsObject: DefinePropertyOptions = {
@@ -509,7 +508,7 @@ export function defineProperties<T, P extends Record<string, any>>(
       enumerable: optionsObject.enumerable,
     });
   });
-  return target;
+  return target as P & T;
 }
 
 /**
@@ -532,12 +531,10 @@ export function defineProperties<T, P extends Record<string, any>>(
  * @param {boolean} [options.enumerable=false]
  * @return {Object} target
  */
-export function defineConstants<T, P extends Record<string, any>>(
-  target: T,
-  properties?: P,
-  options?: EnumerableOptions,
-): Readonly<P> & T {
-  // oxlint-disable-next-line typescript/no-unsafe-return
+export function defineConstants<
+  T,
+  P extends Record<string, any> = Record<never, never>,
+>(target: T, properties?: P, options?: EnumerableOptions): Readonly<P> & T {
   return defineProperties(target, properties, {
     writable: false,
     configurable: false,

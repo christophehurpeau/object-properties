@@ -447,3 +447,61 @@ test("definePrototypeLazyConstant should handle options", () => {
     enumerable: true,
   });
 });
+
+test("results are typed", () => {
+  const target = { name: "Ada" };
+  const user = defineProperty(target, "age", 36);
+  const age: number = user.age;
+  const name: string = user.name;
+  assert.deepStrictEqual([age, name], [36, "Ada"]);
+  // @ts-expect-error -- not defined
+  assert.strictEqual(user.unknown, undefined);
+
+  const constant = defineConstant({}, "id", 1);
+  assert.throws(() => {
+    // @ts-expect-error -- read-only
+    constant.id = 2;
+  }, TypeError);
+
+  const { full }: { readonly full: string } = defineGetter(
+    {},
+    "full",
+    () => "Ada Lovelace",
+  );
+  assert.strictEqual(full, "Ada Lovelace");
+
+  const { lazy }: { lazy: number } = defineLazyProperty({}, "lazy", () => 1);
+  const { config }: { readonly config: string } = defineLazyConstant(
+    {},
+    "config",
+    () => "a",
+  );
+  assert.deepStrictEqual([lazy, config], [1, "a"]);
+
+  const { a, b }: { a: number; b: string } = defineProperties(
+    {},
+    { a: 1, b: "b" },
+  );
+  assert.deepStrictEqual([a, b], [1, "b"]);
+});
+
+test("a setter types the property by its parameter", () => {
+  let received: number | undefined;
+  const res = defineSetter({}, "age", (value: number) => {
+    received = value;
+  });
+  res.age = 36;
+  assert.strictEqual(received, 36);
+  // @ts-expect-error -- the setter takes a number
+  res.age = "36";
+});
+
+test("prototype functions type the prototype, not the class", () => {
+  class Person {}
+  const Res = definePrototypeProperty(Person, "species", "human");
+  const species: string = Res.prototype.species;
+  assert.strictEqual(species, "human");
+  // @ts-expect-error -- not a static property
+  assert.strictEqual(Res.species, undefined);
+  assert.ok(new Res() instanceof Person);
+});
