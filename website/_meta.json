@@ -1,0 +1,7 @@
+[
+  { "type": "file", "name": "index", "label": "Introduction" },
+  { "type": "file", "name": "choosing", "label": "Choosing a function" },
+  { "type": "file", "name": "lazy", "label": "Lazy values" },
+  { "type": "file", "name": "typescript", "label": "TypeScript" },
+  { "type": "file", "name": "api", "label": "API reference" }
+]

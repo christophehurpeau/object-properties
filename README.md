@@ -15,32 +15,38 @@
   <a href="https://christophehurpeau.github.io/object-properties/"><img src="https://img.shields.io/website.svg?down_color=lightgrey&down_message=offline&up_color=blue&up_message=online&url=https%3A%2F%2Fchristophehurpeau.github.io%2Fobject-properties%2F?style=flat-square"></a>
 </p>
 
-## Examples
+## Install
 
-```js
-import { defineGetter } from "object-properties"; // or var defineGetter = require('object-properties').defineGetter;
-
-let object = {};
-
-defineGetter(object, "test", () => "test");
+```sh
+npm install object-properties
 ```
 
-## Available methods
+## Usage
 
-- [defineProperty(target, property, value, options)](https://christophehurpeau.github.io/object-properties/functions/defineProperty.html)
-- [defineConstant(target, property, value, options)](https://christophehurpeau.github.io/object-properties/functions/defineConstant.html)
-- [defineGetter(target, property, getter, options)](https://christophehurpeau.github.io/object-properties/functions/defineGetter.html)
-- [defineSetter(target, property, setter, options)](https://christophehurpeau.github.io/object-properties/functions/defineSetter.html)
-- [defineLazyProperty(target, property, callback, options)](https://christophehurpeau.github.io/object-properties/functions/defineLazyProperty.html)
-- [defineLazyConstant(target, property, callback, options)](https://christophehurpeau.github.io/object-properties/functions/defineLazyConstant.html)
-- [definePrototypeProperty(Class, property, value, options)](https://christophehurpeau.github.io/object-properties/functions/definePrototypeProperty.html)
-- [definePrototypeConstant(Class, property, value, options)](https://christophehurpeau.github.io/object-properties/functions/definePrototypeConstant.html)
-- [definePrototypeGetter(Class, property, value, options)](https://christophehurpeau.github.io/object-properties/functions/definePrototypeGetter.html)
-- [definePrototypeSetter(Class, property, value, options)](https://christophehurpeau.github.io/object-properties/functions/definePrototypeSetter.html)
-- [definePrototypeLazyProperty(Class, property, value, options)](https://christophehurpeau.github.io/object-properties/functions/definePrototypeLazyProperty.html)
-- [definePrototypeLazyConstant(Class, property, value, options)](https://christophehurpeau.github.io/object-properties/functions/definePrototypeLazyConstant.html)
-- [defineProperties(target, properties, options)](https://christophehurpeau.github.io/object-properties/functions/defineProperties.html)
-- [defineConstants(target, properties, options)](https://christophehurpeau.github.io/object-properties/functions/defineConstant.html)
+```ts
+import { defineConstant, defineLazyProperty } from "object-properties";
+
+const user = { name: "Ada" } as {
+  name: string;
+  readonly id: number;
+  initial: string;
+};
+
+defineConstant(user, "id", 1);
+defineLazyProperty(user, "initial", () => user.name.charAt(0));
+
+console.log(user.id); // 1
+console.log(user.initial); // "A", computed on first read
+console.log(Object.keys(user)); // ["name"], not enumerable by default
+```
+
+## Documentation
+
+- [Introduction](https://christophehurpeau.github.io/object-properties/)
+- [Choosing a function](https://christophehurpeau.github.io/object-properties/choosing.html)
+- [Lazy values](https://christophehurpeau.github.io/object-properties/lazy.html)
+- [TypeScript](https://christophehurpeau.github.io/object-properties/typescript.html)
+- [API reference](https://christophehurpeau.github.io/object-properties/api.html)
 
 ## License
 
