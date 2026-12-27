@@ -23,7 +23,7 @@ export interface ConfigurableEnumerableOptions {
  *
  * // With options
  * defineProperty(obj, 'age', 25, { writable: false });
- * obj.age = 30; // Will not change the value
+ * obj.age = 30; // Throws a TypeError in strict mode
  * console.log(obj.age); // 25
  *
  * @param {Object} target
@@ -56,7 +56,7 @@ export function defineProperty<T, P extends string, V>(
  * @example
  * const obj = {};
  * defineConstant(obj, 'PI', 3.14);
- * obj.PI = 3.15; // Will not change the value
+ * obj.PI = 3.15; // Throws a TypeError in strict mode
  * console.log(obj.PI); // 3.14
  *
  * // With enumerable option
@@ -165,7 +165,7 @@ export type LazyCallback<V> = () => V;
  * defineLazyProperty(obj, 'expensiveData', function() {
  *   return someExpensiveComputation();
  * });
- * // expensiveData is not computed until accessed
+ * // expensiveData is not computed until accessed, and cannot be assigned before
  * console.log(obj.expensiveData); // Computes and returns the value
  *
  * @param {Object} target
@@ -206,7 +206,7 @@ export function defineLazyProperty<T, P extends string, V>(
  * });
  * // config is loaded only when first accessed
  * console.log(obj.config); // Loads and returns the config
- * obj.config = {}; // Will not change the value
+ * obj.config = {}; // Throws a TypeError in strict mode
  *
  * @param {Object} target
  * @param {string} property name of the property
@@ -276,7 +276,8 @@ export function definePrototypeProperty<
  *   }
  *
  *   validate() {
- *     return this.value <= this.MAX_LENGTH && this.value >= this.MIN_LENGTH;
+ *     const { length } = this.value;
+ *     return length <= this.MAX_LENGTH && length >= this.MIN_LENGTH;
  *   }
  * }
  * definePrototypeConstant(ValidationRule, 'MIN_LENGTH', 3);
@@ -284,7 +285,7 @@ export function definePrototypeProperty<
  *
  * const rule = new ValidationRule('hello');
  * console.log(rule.MIN_LENGTH); // 3
- * rule.MIN_LENGTH = 1; // Will not change the value
+ * rule.MIN_LENGTH = 1; // Throws a TypeError in strict mode
  *
  * @param {Function} Class
  * @param {string} property name of the property
@@ -522,7 +523,7 @@ export function defineProperties<
  *   TIMEOUT: 5000
  * });
  *
- * config.API_URL = 'new-url'; // Will not change the value
+ * config.API_URL = 'new-url'; // Throws a TypeError in strict mode
  * console.log(config.API_URL); // 'https://api.example.com'
  *
  * @param {Object} target
