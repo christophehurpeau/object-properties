@@ -2,26 +2,11 @@
 
 # TypeScript
 
-Defining a property does not change the type of the variable or the class passed, and every function except `defineConstants` returns `any`. Declare the resulting type yourself.
+The result of each function has the type of the target with the properties defined. The variable or the class passed keeps its own type.
 
 ## Objects
 
-Annotate the result, or cast the target before defining its properties. The compiler does not check that the properties defined match the type.
-
-```ts
-import { defineProperty } from "object-properties";
-
-interface User {
-  name: string;
-  token: string;
-}
-
-const user: User = defineProperty({ name: "Ada" }, "token", "secret");
-
-console.log(user.token); // "secret"
-```
-
-`defineConstants` infers its result, with read-only properties:
+Use the result. Constants and getters are read-only:
 
 ```ts
 import { defineConstants } from "object-properties";
@@ -32,9 +17,29 @@ const retries: number = config.retries;
 console.log(config.env, retries); // "test" 3
 ```
 
+To define properties one after the other on the same variable, cast the target first. The compiler does not check that the properties defined match the type.
+
+```ts
+import { defineConstant, defineProperty } from "object-properties";
+
+interface User {
+  name: string;
+  token: string;
+  readonly id: number;
+}
+
+const user = { name: "Ada" } as User;
+defineProperty(user, "token", "secret");
+defineConstant(user, "id", 1);
+
+console.log(user.token, user.id); // "secret" 1
+```
+
+The value of a setter has the type of the parameter of the setter, or `any` when it has none.
+
 ## Classes
 
-Declare the property in the class with `declare`, so that the class only describes it.
+The `definePrototype*` functions only add the property to the type of `prototype`. For the instances, declare the property in the class with `declare`, so that the class only describes it.
 
 ```ts
 import { definePrototypeGetter } from "object-properties";
