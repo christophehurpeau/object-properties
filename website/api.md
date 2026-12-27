@@ -7,7 +7,7 @@ sources:
 
 # API reference
 
-`T` is the type of the target or class, `V` the type of the value. Every function changes its target in place and returns it. The `definePrototype*` functions change `Class.prototype` and return `Class`. Return types are explained in [TypeScript](./typescript.md).
+`T` is the type of the target or class, `V` the type of the value, `P` the type of the object of values. Every function changes its target in place and returns it. The `definePrototype*` functions change `Class.prototype` and return `Class`. Return types are explained in [TypeScript](./typescript.md).
 
 All options are optional booleans. The defaults given are those of the resulting property descriptor.
 
@@ -15,7 +15,7 @@ All options are optional booleans. The defaults given are those of the resulting
 
 ### defineProperty
 
-`defineProperty(target: T, property: string, value: V, options?: DefinePropertyOptions): any`
+`defineProperty(target: T, property: string, value: V, options?: DefinePropertyOptions): Record<property, V> & T`
 
 Defines a value. Defaults: `writable: true`, `configurable: true`, `enumerable: false`.
 
@@ -30,7 +30,7 @@ console.log(Object.keys(user)); // ["name"]
 
 ### defineConstant
 
-`defineConstant(target: T, property: string, value: V, options?: EnumerableOptions): any`
+`defineConstant(target: T, property: string, value: V, options?: EnumerableOptions): Readonly<Record<property, V>> & T`
 
 Defines a value that cannot be assigned, deleted or changed. Always `writable: false` and `configurable: false`. Default: `enumerable: false`.
 
@@ -44,7 +44,7 @@ console.log(circle.sides); // 0
 
 ### defineGetter
 
-`defineGetter(target: T, property: string, getter: Getter<V>, options?: ConfigurableEnumerableOptions): any`
+`defineGetter(target: T, property: string, getter: Getter<V>, options?: ConfigurableEnumerableOptions): Readonly<Record<property, V>> & T`
 
 Defines a getter, called at each read with the object as `this`. Defaults: `configurable: true`, `enumerable: false`.
 
@@ -61,7 +61,7 @@ console.log(person.full); // "Ada Lovelace"
 
 ### defineSetter
 
-`defineSetter(target: T, property: string, setter: Setter<any, V>, options?: ConfigurableEnumerableOptions): any`
+`defineSetter(target: T, property: string, setter: Setter<V, unknown>, options?: ConfigurableEnumerableOptions): Partial<Record<property, V>> & T`
 
 Defines a setter, called at each assignment with the object as `this`. Its return value is ignored. Defaults: `configurable: true`, `enumerable: false`.
 
@@ -83,7 +83,7 @@ console.log(person.age); // 36
 
 ### defineLazyProperty
 
-`defineLazyProperty(target: T, property: string, callback: LazyCallback<V>, options?: DefinePropertyOptions): any`
+`defineLazyProperty(target: T, property: string, callback: LazyCallback<V>, options?: DefinePropertyOptions): Record<property, V> & T`
 
 Defines a value computed on first read, with the object as `this`. Defaults after the first read: `writable: true`, `configurable: true`, `enumerable: false`. Before it, the property is a getter with `configurable: true` whatever the options, and assigning to it throws in strict mode. See [Lazy values](./lazy.md).
 
@@ -97,7 +97,7 @@ console.log(task.startedAt === task.startedAt); // true
 
 ### defineLazyConstant
 
-`defineLazyConstant(target: T, property: string, callback: LazyCallback<V>, options?: EnumerableOptions): any`
+`defineLazyConstant(target: T, property: string, callback: LazyCallback<V>, options?: EnumerableOptions): Readonly<Record<property, V>> & T`
 
 Same as `defineLazyProperty`, but the value stored on first read is a constant: always `writable: false` and `configurable: false`. Default: `enumerable: false`.
 
@@ -111,7 +111,7 @@ console.log(request.id === request.id); // true
 
 ### defineProperties
 
-`defineProperties(target: T, properties?: Record<string, any>, options?: DefinePropertyOptions): any`
+`defineProperties(target: T, properties?: P, options?: DefinePropertyOptions): P & T`
 
 Defines each value of `properties` with the same options. The values are plain values, not descriptors. Does nothing without `properties`. Defaults: `writable: true`, `configurable: true`, `enumerable: false`.
 
@@ -144,7 +144,7 @@ Each function has the options and defaults of its counterpart above. `Class` is 
 
 ### definePrototypeProperty
 
-`definePrototypeProperty(Class: T, property: string, value: V, options?: DefinePropertyOptions): any`
+`definePrototypeProperty(Class: T, property: string, value: V, options?: DefinePropertyOptions): T & { prototype: Record<property, V> }`
 
 Defaults: `writable: true`, `configurable: true`, `enumerable: false`. The value is shared by all instances.
 
@@ -161,7 +161,7 @@ console.log(new Job().priority); // 1
 
 ### definePrototypeConstant
 
-`definePrototypeConstant(Class: T, property: string, value: V, options?: EnumerableOptions): any`
+`definePrototypeConstant(Class: T, property: string, value: V, options?: EnumerableOptions): T & { prototype: Readonly<Record<property, V>> }`
 
 Always `writable: false` and `configurable: false`. Default: `enumerable: false`.
 
@@ -178,7 +178,7 @@ console.log(new Password().minLength); // 12
 
 ### definePrototypeGetter
 
-`definePrototypeGetter(Class: T, property: string, getter: Getter<V>, options?: ConfigurableEnumerableOptions): any`
+`definePrototypeGetter(Class: T, property: string, getter: Getter<V>, options?: ConfigurableEnumerableOptions): T & { prototype: Readonly<Record<property, V>> }`
 
 Defaults: `configurable: true`, `enumerable: false`. `this` is the instance.
 
@@ -198,7 +198,7 @@ console.log(new Basket().size); // 2
 
 ### definePrototypeSetter
 
-`definePrototypeSetter(Class: T, property: string, setter: Setter<any, V>, options?: ConfigurableEnumerableOptions): any`
+`definePrototypeSetter(Class: T, property: string, setter: Setter<V, unknown>, options?: ConfigurableEnumerableOptions): T & { prototype: Partial<Record<property, V>> }`
 
 Defaults: `configurable: true`, `enumerable: false`. `this` is the instance.
 
@@ -224,7 +224,7 @@ console.log(volume.level); // 0.5
 
 ### definePrototypeLazyProperty
 
-`definePrototypeLazyProperty(Class: T, property: string, callback: LazyCallback<V>, options?: DefinePropertyOptions): any`
+`definePrototypeLazyProperty(Class: T, property: string, callback: LazyCallback<V>, options?: DefinePropertyOptions): T & { prototype: Record<property, V> }`
 
 Computed once per instance, with the instance as `this`, and stored on the instance. Defaults after the first read: `writable: true`, `configurable: true`, `enumerable: false`.
 
@@ -241,7 +241,7 @@ console.log(new Post().tags === new Post().tags); // false
 
 ### definePrototypeLazyConstant
 
-`definePrototypeLazyConstant(Class: T, property: string, callback: LazyCallback<V>, options?: EnumerableOptions): any`
+`definePrototypeLazyConstant(Class: T, property: string, callback: LazyCallback<V>, options?: EnumerableOptions): T & { prototype: Readonly<Record<property, V>> }`
 
 Same as `definePrototypeLazyProperty`, but the value stored on the instance is always `writable: false` and `configurable: false`. Default: `enumerable: false`.
 

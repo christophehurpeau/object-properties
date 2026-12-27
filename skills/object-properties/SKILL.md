@@ -44,7 +44,7 @@ In code you own, a plain class `get` accessor or field is enough when the value 
 - Everything is non-enumerable by default. Pass `{ enumerable: true }` for a property that must be serialized, spread or listed. This also applies to an existing property: `defineProperty(user, "name", "Grace")` removes `name` from `Object.keys(user)`.
 - `writable` and `configurable` default to `true`, except for constants where both are always `false`. A constant is shallow: the object it holds stays mutable.
 - Assigning to a constant or a getter-only property throws in ES modules. It is not ignored.
-- All functions except `defineConstants` return `any`, and the variable passed keeps its type. Declare the type: a cast target or an annotated result for an object, a `declare` field for a class.
+- Only the result has the type of the properties defined, the variable passed keeps its own: use the result, or cast the target when defining several. For a class, add a `declare` field.
 - Use `function (this: Type) {}` when a getter, setter or lazy callback needs the object. `this` is not inferred.
 - A lazy callback that throws is called again at the next read. An `async` one keeps its promise, also when rejected.
 - Read a lazy property before `Object.freeze`, otherwise its first read throws.
