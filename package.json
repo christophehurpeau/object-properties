@@ -16,6 +16,7 @@
   "files": [
     "src",
     "dist",
+    "skills",
     "!**/*.test.*"
   ],
   "type": "module",
@@ -41,9 +42,13 @@
     "build:definitions": "tsrs -p tsconfig.json",
     "clean": "pnpm run clean:build",
     "clean:build": "pob-esbuild-clean-out dist",
+    "dedupe:check": "pnpm-dedupe --check",
+    "dedupe:fix": "pnpm install && pnpm-dedupe",
+    "docs:build": "rspress build",
+    "docs:check": "pob-docs check",
+    "docs:dev": "rspress dev",
     "format": "oxfmt",
     "format:check": "oxfmt --check .",
-    "generate:api": "typedoc --tsconfig tsconfig.doc.json",
     "lint": "pnpm run format && pnpm run lint:oxlint && tsrs && pnpm run lint:eslint",
     "lint:eslint": "eslint --quiet .",
     "lint:oxlint": "oxlint --quiet",
@@ -56,13 +61,14 @@
     "watch": "pnpm run clean:build && rollup --config rollup.config.mjs --watch"
   },
   "devDependencies": {
-    "@pob/eslint-config": "69.1.0",
+    "@pob/eslint-config": "69.2.0",
     "@pob/rollup-esbuild": "13.0.0",
-    "@pob/root": "30.2.0",
+    "@pob/root": "31.0.0",
+    "@rspress/core": "2.2.1",
     "@types/node": "24.19.5",
     "eslint": "10.17.0",
+    "pnpm-dedup": "3.1.1",
     "tsrs": "7.1.0",
-    "typedoc": "0.28.20",
     "typescript": "npm:@typescript/typescript6@6.0.2"
   },
   "commitlint": {
